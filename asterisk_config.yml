@@ -1,0 +1,53 @@
+# Asterisk Docker Manager 설정 파일
+# 생성일: 2025-08-06
+
+docker:
+  image: mlan/asterisk:latest
+  container_name: asterisk-pbx
+  restart_policy: always
+  network_mode: host
+
+asterisk:
+  version_check: true
+  external_domain: home4u.team-milestone.click
+  sip_port: 5060
+  sip_port_alt: 5062
+  realm: asterisk
+
+extensions:
+  '100': 'pass100!'
+  '101': 'pass101!'
+  '102': 'test102'
+  '6': 'password6'
+  '900': 'ht810fxs900'
+  '901': 'ht810fxs901'
+  'fxo1': 'aaabbb111'
+
+backup:
+  retention_days: 30
+  compression: true
+  auto_cleanup: true
+
+network:
+  local_networks:
+    - '192.168.50.0/24'
+    - '172.16.0.0/12'
+    - '10.0.0.0/8'
+
+pstn:
+  did_number: '024573634'
+  ivr_enabled: true
+  default_extension: '100'
+  dtmf_routing:
+    '1': '100'
+    '2': '101'
+    '6': '6'
+    '9': '901'
+
+audio:
+  greeting_file: 'team-milestone-new'
+  codecs:
+    - 'ulaw'
+    - 'alaw'
+  rtp_start: 10000
+  rtp_end: 20000

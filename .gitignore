@@ -1,0 +1,56 @@
+# StarDock .gitignore
+
+# Asterisk Runtime Files
+asterisk-docker/logs/*
+asterisk-docker/sounds/*
+!asterisk-docker/sounds/.gitkeep
+
+# Backup Files
+asterisk-backups/
+*.backup.*
+
+# Ruby Files
+*.gem
+*.rbc
+/.config
+/coverage/
+/InstalledFiles
+/pkg/
+/spec/reports/
+/spec/examples.txt
+/test/tmp/
+/test/version_tmp/
+/tmp/
+
+# Docker Files
+.dockerignore
+docker-compose.override.yml
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Local Config Override
+asterisk_config.local.yml
+local_config.yml
+
+# Test Files
+test_output/
+*.test.log
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
